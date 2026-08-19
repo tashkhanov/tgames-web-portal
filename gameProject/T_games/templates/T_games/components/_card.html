@@ -1,0 +1,21 @@
+
+<div class="col">
+    <div class="card h-100 bg-dark text-light border-light">
+        <a href="{{ game.get_absolute_url }}">
+            <img src="{{ game.photo.url }}" class="rounded" alt="..." height="300px" width="100%">
+        </a>
+        <div class="card-body">
+            <a href="{{ game.get_absolute_url }}" style="text-decoration: none">
+                <h5 class="card-title text-light">{{ game.title }}</h5>
+            </a>
+        </div>
+
+        <div class="d-flex justify-content-between p-3">
+            <small class="text-light"><i class="bi bi-eye"></i> : {{ game.count_views }}</small>
+            <small class="text-light"><i class="bi bi-chat-dots"></i> : {{ game.count_comment }}</small>
+        </div>
+
+    </div>
+</div>
+
+

@@ -1,0 +1,163 @@
+{% extends 'base.html' %}
+
+{% block main %}
+
+<div class="d-flex justify-content-between col-12 py-5">
+
+    <!-- Блок  игры start   -->
+    <div class="col-8">
+
+        <div class="d-flex game_info">
+            <div class="game_photo">
+                <img src="{{ game.photo.url }}" alt="" height="400" width="250">
+            </div>
+
+            <div class="text-light mx-5 game_detail">
+                <h3>{{ game.title }}</h3>
+                <div class="info d-flex flex-column mt-4">
+                    <p>Дата выхода игры: {{ game.released }}</p>
+                    <p>Жанр: {% for cat in game.category.all %} {{ cat }} \ {% endfor %}</p>
+                    <p>Разработчики: {{ game.developer }}</p>
+                    <p>Издатель: {{ game.publisher }}</p>
+                </div>
+
+
+                <div class="requirements d-flex flex-column mt-4">
+                    <h5>Системные требования</h5>
+                    <p>Операционная система: {{ system.op_system }}</p>
+                    <p>Процессор: {{ system.processor }}</p>
+                    <p>Оперативная память: {{ system.op_memory }}</p>
+                    <p>Видео карта: {{ system.video_card }}</p>
+                    <p>Место на диске: {{ system.hard_memory }}</p>
+                </div>
+
+
+            </div>
+
+        </div>
+
+        <div class="description my-5 p-3">
+
+            <p>
+
+                <button class="btn btn__des" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#collapseExample" aria-expanded="false" aria-controls="collapseExample">
+                    Читать описание игры
+                </button>
+            </p>
+            <div class="collapse" id="collapseExample">
+                <div class="p-3 text-light">
+                    <p>{{ game.description|linebreaks }}</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="trailer text-center">
+            <h4 class="text-light my-3">Трейлер игры</h4>
+
+            <iframe width="700" height="400" src="{{ game.trailer }}"
+                    title="{{ game.title }}" frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+
+            </iframe>
+            {% if not game.torrent %}
+            <button class="btn btn-danger fw-bold fs-4 mt-5">Отсутствует Torrent</button>
+            {% else %}
+            <a href="{% url 'download' game.pk %}" class="btn btn-success fw-bold fs-4 mt-5">Скачать Torrent</a>
+            {% endif %}
+        </div>
+
+        <div class="same_games mt-5">
+
+            <h4 class="text-light my-5">Также рекомендуем похожие игры:</h4>
+
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+                {% for game in same_games %}
+                {% include 'T_games/components/_card.html' %}
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+        <div class="comment_block mt-4 text-light">
+            <h3>Комментарии: </h3>
+            {% if request.user.is_authenticated %}
+            <div class="comment_form">
+                <form action="{% url 'save_comment' game.pk %}" method="post">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <button class="btn btn-success" type="submit">Отправить</button>
+                </form>
+            </div>
+            {% endif %}
+
+            <div class="comment_list mt-5">
+                {% for comment in comments %}
+                <div class="comment p-2 border-light text-light rounded mb-3" style="border:1px solid white">
+
+                    <div class="d-flex justify-content-between">
+
+                        <div class="comment_info d-flex align-items-start text-light">
+                            <img src="https://forumavatars.ru/img/avatars/0010/98/5c/240-1555773835.jpg" alt=""
+                                 width="50" height="50" class="rounded-circle">
+                            <div class="comment_text px-2">
+                                <h6>{{ comment.author.username }} <small>{{ comment.created_at }}</small></h6>
+                                <p style="overflow-wrap: anywhere;">{{ comment.text }}</p>
+                            </div>
+                        </div>
+
+                        {% if request.user.is_authenticated and request.user == comment.author %}
+                        <div class="comment_options d-flex">
+
+                            <a href="{% url 'delete_comment' comment.pk %}" class="text-light mx-2">
+                                <i class="bi bi-trash"></i>
+                            </a>
+
+                            <a class="text-light mx-2" data-bs-toggle="collapse"
+                               href="#collapseExample-{{ comment.pk }}"
+                               role="button" aria-expanded="false" aria-controls="collapseExample"><i
+                                    class="bi bi-pencil-fill"></i></a>
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    {% if request.user.is_authenticated and request.user == comment.author %}
+                    <div class="collapse" id="collapseExample-{{ comment.pk }}">
+                        <div class="">
+                            <form action="{% url 'change_comment' comment.pk %}" method="post">
+                                {% csrf_token %}
+                                <p>
+                                    <textarea name="text" cols="40" rows="10"
+                                              class="form-control bg-dark text-light mt-2" style="height: 60px"
+                                              required="" id="id_text">{{ comment.text }}</textarea>
+                                </p>
+                                <button class="btn btn-primary" type="submit">изменить</button>
+                            </form>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                </div>
+                {% endfor %}
+            </div>
+
+
+        </div>
+
+
+    </div>
+    <!-- Блок карточек игр end   -->
+
+    <!-- Блок категорий игр start   -->
+    <div class="col-3">
+        {% include 'T_games/components/_category.html' %}
+
+    </div>
+    <!-- Блок категорий игр end   -->
+
+</div>
+
+{% endblock main %}

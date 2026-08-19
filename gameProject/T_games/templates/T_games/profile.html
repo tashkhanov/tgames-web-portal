@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block main %}
+
+<div class="d-flex justify-content-center col-12 py-5">
+
+    <!-- Блок  игры start   -->
+    <div class="col-10">
+
+        <div class="d-flex profile_info text-light">
+            <div class="profile_photo text-center">
+                <h3>{{ profile.user.username }}</h3>
+                <img src="{{ profile.get_photo }}" alt="" height="200" width="200" class="rounded-circle">
+            </div>
+
+            <div class="text-light mx-5 profile_detail">
+
+                <div class="info d-flex flex-column mt-4">
+                    <p>Имя: {{ profile.user.first_name }}</p>
+                    <p>Фамилия: {{ profile.user.last_name }}</p>
+                    <p>Почта: {{ profile.user.email }}</p>
+                    <p>Количество комментариев: {{ profile.count_comment }}</p>
+                    <p>Дата регистрации: {{ profile.user.date_joined }}</p>
+                    <p>Последнее посещение: {{ profile.user.last_login }}</p>
+                    <p>О себе: {% if profile.about %} {{ profile.about }} {% endif %}</p>
+                    <p>Место нахождение: {% if profile.location %} {{ profile.location }} {% endif %}</p>
+                </div>
+
+
+
+            </div>
+
+        </div>
+
+        <div class="change_profile my-5 p-3">
+
+            <p>
+
+                <button class="btn btn__des" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#collapseExample" aria-expanded="false" aria-controls="collapseExample">
+                    Читать описание игры
+                </button>
+            </p>
+            <div class="collapse" id="collapseExample">
+                <div class="p-3 text-light account_form">
+                    <form action="{% url 'edit' %}" method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        {{ account_form.as_p }}
+                        {{ profile_form.as_p }}
+
+                        <button class="btn btn__des" type="submit">изменить</button>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+
+
+    </div>
+    <!-- Блок карточек игр end   -->
+
+
+</div>
+
+{% endblock main %}
+
+
+
+
+
+

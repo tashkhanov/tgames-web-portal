@@ -1,0 +1,38 @@
+
+body{
+    background: url(../images/new_bg.png) no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+}
+
+.btn__des{
+    background: none !important;
+    border: 1px solid white !important;
+    color: white !important;
+}
+
+.account_form{
+    background: rgb(0, 0, 0, 0.5) !important;
+}
+
+.account_form form input{
+    background: none;
+    color: white;
+}
+.account_form form input:focus{
+    background: none;
+    color: white;
+}
+
+
+.account_form form textarea{
+    background: none;
+    color: white;
+}
+
+.account_form form textarea:focus{
+    background: none;
+    color: white;
+}
+
+
